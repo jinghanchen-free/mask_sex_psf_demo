@@ -1,0 +1,298 @@
+
+GALFIT Version 3.0.5 -- Apr. 23, 2013
+
+
+
+
+#  Input menu file: fit.feedme
+
+
+================================================================================
+# IMAGE and GALFIT CONTROL PARAMETERS
+A) star.fits           # Input data image (FITS file)
+B) galfit_output.fits      # Output data image block
+C) sigma.fits          # Sigma image name (made from data if blank or "none") 
+D) psf.fits            # Input PSF image and (optional) diffusion kernel
+E) 1                   # PSF fine sampling factor relative to data 
+F) mask.fits           # Bad pixel mask (FITS image or ASCII coord list)
+G) none                # File with parameter constraints (ASCII file) 
+H) 1    201  1    201  # Image region to fit (xmin xmax ymin ymax)
+I) 201    201          # Size of the convolution box (x y)
+J) 30.132              # Magnitude photometric zeropoint 
+K) 0.100  0.100        # Plate scale (dx dy)   [arcsec per pixel]
+O) regular             # Display type (regular, curses, both)
+P) 0                   # Choose: 0=optimize, 1=model, 2=imgblock, 3=subcomps
+
+# INITIAL FITTING PARAMETERS
+#
+#   For component type, the allowed functions are: 
+#       sersic, expdisk, edgedisk, devauc, king, nuker, psf, 
+#       gaussian, moffat, ferrer, and sky. 
+#  
+#   Hidden parameters will only appear when they're specified:
+#       Bn (n=integer, Bending Modes).
+#       C0 (diskyness/boxyness), 
+#       Fn (n=integer, Azimuthal Fourier Modes).
+#       R0-R10 (coordinate rotation, for creating spiral structures).
+#       To, Ti, T0-T10 (truncation function).
+# 
+# ------------------------------------------------------------------------------
+#   par)    par value(s)    fit toggle(s)    # parameter description 
+# ------------------------------------------------------------------------------
+
+# Component number: 1
+ 0) psf                    #  Component type
+ 1) 100.7500 101.3984 1 1  #  Position x, y 
+ 3) 20.0711     1          #  Integrated magnitude 
+ 4) 0.0000      0          #     ----- 
+ 5) 0.0000      0          #     ----- 
+ 6) 0.0000      0          #     ----- 
+ 7) 0.0000      0          #     ----- 
+ 8) 0.0000      0          #     ----- 
+ 9) 1.0000      0          #  Axis ratio (b/a)  
+10) 0.0000      0          #  Position angle (PA) [deg: Up=0, Left=90]
+ Z) 0                      #  Skip this model in output image?  (yes=1, no=0)
+
+# Component number: 2
+ 0) sky                    #  Component type
+ 1) 3.259e-03      1       #  Sky background at center of fitting region [ADUs]
+ 2) 0.000e+00      0       #  dsky/dx (sky gradient in x)     [ADUs/pix]
+ 3) 0.000e+00      0       #  dsky/dy (sky gradient in y)     [ADUs/pix]
+ Z) 0                      #  Skip this model in output image?  (yes=1, no=0)
+
+================================================================================
+
+
+
+-- No constraint file found.
+-- WARNING: The exposure time header is missing.  Default to 1 second.
+
+-- No CCD charge diffusion kernel found or applied.
+
+-- WARNING: Convolution PSF kernel exceeds the convolution box size.
+
+================================================================================
+Initial parameters:
+ psf       : (  100.75,   101.40)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  3.26e-03  [0.00e+00]  [0.00e+00]
+================================================================================
+
+Iteration : 1     Chi2nu: 3.490e+02     dChi2/Chi2: -2.29e+21   alamda: 1e-03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.31e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 199 
+
+Iteration : 2     Chi2nu: 3.490e+02     dChi2/Chi2: -1.79e-08   alamda: 1e-02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.31e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 10 
+
+Iteration : 3     Chi2nu: 3.490e+02     dChi2/Chi2: -1.79e-08   alamda: 1e-01     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.31e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 9 
+
+Iteration : 4     Chi2nu: 3.490e+02     dChi2/Chi2: -1.79e-08   alamda: 1e+00     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.31e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 8 
+
+Iteration : 5     Chi2nu: 3.490e+02     dChi2/Chi2: -1.79e-08   alamda: 1e+01     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.31e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 7 
+
+Iteration : 6     Chi2nu: 3.457e+02     dChi2/Chi2: -9.60e-03   alamda: 1e+00     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 194 
+
+Iteration : 7     Chi2nu: 3.457e+02     dChi2/Chi2: 8.57e-10    alamda: 1e+01     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 10 
+
+Iteration : 8     Chi2nu: 3.457e+02     dChi2/Chi2: 8.57e-10    alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 9 
+
+Iteration : 9     Chi2nu: 3.457e+02     dChi2/Chi2: 8.57e-10    alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 8 
+
+Iteration : 10    Chi2nu: 3.456e+02     dChi2/Chi2: -9.12e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 7 
+
+Iteration : 11    Chi2nu: 3.456e+02     dChi2/Chi2: -3.54e-08   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 6 
+
+Iteration : 12    Chi2nu: 3.456e+02     dChi2/Chi2: -8.82e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 5 
+
+Iteration : 13    Chi2nu: 3.456e+02     dChi2/Chi2: -6.52e-09   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 4 
+
+Iteration : 14    Chi2nu: 3.456e+02     dChi2/Chi2: -9.31e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 186 
+
+Iteration : 15    Chi2nu: 3.456e+02     dChi2/Chi2: -3.06e-08   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 10 
+
+Iteration : 16    Chi2nu: 3.455e+02     dChi2/Chi2: -8.90e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 9 
+
+Iteration : 17    Chi2nu: 3.455e+02     dChi2/Chi2: 2.87e-08    alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 8 
+
+Iteration : 18    Chi2nu: 3.455e+02     dChi2/Chi2: -9.34e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 182 
+
+Iteration : 19    Chi2nu: 3.455e+02     dChi2/Chi2: -5.01e-11   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.33e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 10 
+
+Iteration : 20    Chi2nu: 3.455e+02     dChi2/Chi2: -9.34e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 9 
+
+Iteration : 21    Chi2nu: 3.455e+02     dChi2/Chi2: -1.65e-08   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 8 
+
+Iteration : 22    Chi2nu: 3.454e+02     dChi2/Chi2: -8.74e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 7 
+
+Iteration : 23    Chi2nu: 3.454e+02     dChi2/Chi2: 3.19e-09    alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 6 
+
+Iteration : 24    Chi2nu: 3.454e+02     dChi2/Chi2: -9.08e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 176 
+
+Iteration : 25    Chi2nu: 3.454e+02     dChi2/Chi2: 1.87e-08    alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 10 
+
+Iteration : 26    Chi2nu: 3.454e+02     dChi2/Chi2: -8.93e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 9 
+
+Iteration : 27    Chi2nu: 3.454e+02     dChi2/Chi2: 3.48e-09    alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 8 
+
+Iteration : 28    Chi2nu: 3.454e+02     dChi2/Chi2: -9.27e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 172 
+
+Iteration : 29    Chi2nu: 3.454e+02     dChi2/Chi2: -8.36e-09   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 10 
+
+Iteration : 30    Chi2nu: 3.453e+02     dChi2/Chi2: -8.86e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 9 
+
+Iteration : 31    Chi2nu: 3.453e+02     dChi2/Chi2: -1.56e-08   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 8 
+
+Iteration : 32    Chi2nu: 3.453e+02     dChi2/Chi2: -8.87e-05   alamda: 1e+02     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 168 
+
+Iteration : 33    Chi2nu: 3.453e+02     dChi2/Chi2: -2.54e-08   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 10 
+
+Iteration : 34    Chi2nu: 3.453e+02     dChi2/Chi2: -2.54e-08   alamda: 1e+04     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 9 
+
+Iteration : 35    Chi2nu: 3.453e+02     dChi2/Chi2: -7.25e-06   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 8 
+
+Iteration : 36    Chi2nu: 3.453e+02     dChi2/Chi2: -2.82e-08   alamda: 1e+04     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 7 
+
+Iteration : 37    Chi2nu: 3.453e+02     dChi2/Chi2: -7.50e-06   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 6 
+
+Iteration : 38    Chi2nu: 3.453e+02     dChi2/Chi2: 7.08e-09    alamda: 1e+04     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 5 
+
+Iteration : 39    Chi2nu: 3.453e+02     dChi2/Chi2: -6.88e-06   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 4 
+
+Iteration : 40    Chi2nu: 3.453e+02     dChi2/Chi2: -2.18e-08   alamda: 1e+04     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 3 
+
+Iteration : 41    Chi2nu: 3.453e+02     dChi2/Chi2: -7.28e-06   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 2 
+
+Iteration : 42    Chi2nu: 3.453e+02     dChi2/Chi2: 1.48e-08    alamda: 1e+04     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 1 
+
+Iteration : 43    Chi2nu: 3.453e+02     dChi2/Chi2: -6.45e-06   alamda: 1e+03     
+ psf       : (  100.93,   101.50)   20.07     ---     ---     ---     ---
+ sky       : [101.00, 101.00]  -1.34e-01  [0.00e+00]  [0.00e+00]
+COUNTDOWN = 0 
+
+
+Fit summary is now being saved into `fit.log'.
+
+

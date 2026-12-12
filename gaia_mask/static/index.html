@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Euclid LSB · Gaia Mask Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">EUCLID · PERSEUS</p>
+      <h1>Gaia 星遮罩交互查看器</h1>
+    </div>
+    <div id="status" class="status">正在连接本地数据服务…</div>
+  </header>
+
+  <main>
+    <aside>
+      <section>
+        <h2>数据</h2>
+        <label>波段<select id="band"></select></label>
+        <button id="loadDefaults" class="primary">载入 VIS 小图与 Gaia</button>
+        <details>
+          <summary>导入本地文件</summary>
+          <label>波段名<input id="importBand" value="VIS"></label>
+          <label>FITS 路径<input id="imagePath" class="path"></label>
+          <button id="loadImage">导入 FITS</button>
+          <label>Gaia 星表路径<input id="catalogPath" class="path"></label>
+          <button id="loadCatalog">导入 Gaia 星表</button>
+        </details>
+      </section>
+
+      <section>
+        <h2>视野</h2>
+        <div class="row three">
+          <button id="zoomOut">−</button>
+          <button id="fit">适合窗口</button>
+          <button id="zoomIn">＋</button>
+        </div>
+        <label>中心 X <input id="centerX" type="number" step="1"></label>
+        <label>中心 Y <input id="centerY" type="number" step="1"></label>
+        <button id="applyCenter">移动到中心</button>
+        <div class="metric"><span>原图像素 / 屏幕像素</span><strong id="spp">—</strong></div>
+        <div class="metric"><span>中心 RA / Dec</span><strong id="worldCenter">—</strong></div>
+      </section>
+
+      <section>
+        <h2>显示</h2>
+        <label>拉伸
+          <select id="stretch"><option value="asinh">asinh</option><option value="log">log</option><option value="linear">linear</option></select>
+        </label>
+        <div class="row">
+          <label>低百分位<input id="pLow" type="number" value="1" min="0" max="99" step="0.1"></label>
+          <label>高百分位<input id="pHigh" type="number" value="99" min="1" max="100" step="0.1"></label>
+        </div>
+        <label class="check"><input id="showSources" type="checkbox" checked>显示 Gaia 源</label>
+        <label>Gaia G &lt;<input id="gMax" type="number" value="17" step="0.5"></label>
+      </section>
+
+      <section>
+        <h2>Mask 轮廓</h2>
+        <label class="check"><input id="showMask" type="checkbox" checked>显示 halo / spike</label>
+        <label>参考 G 星等<input id="refMag" type="number" value="15" step="0.1"></label>
+        <label>Halo 半径 (pix)<input id="haloRadius" type="number" value="65" min="0"></label>
+        <label>星芒单端长度 (pix)<input id="spikeLength" type="number" value="200" min="0"></label>
+        <label>星芒全宽 (pix)<input id="spikeWidth" type="number" value="8" min="0"></label>
+        <label>每亮 1 mag 尺寸 ×<input id="growth" type="number" value="1.58" min="1" step="0.01"></label>
+        <label>双向轴数<input id="axes" type="number" value="3" min="0" step="1"></label>
+        <label>起始角度 (°)<input id="angle" type="number" value="-10" step="1"></label>
+        <button id="exportConfig">下载当前配置</button>
+      </section>
+
+      <section id="selectedPanel">
+        <h2>选中源</h2>
+        <p id="selected">点击图中的 Gaia 标记。</p>
+        <button id="centerSelected" disabled>以选中源为中心</button>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div id="viewer" tabindex="0">
+        <canvas id="imageCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+        <div class="crosshair horizontal"></div>
+        <div class="crosshair vertical"></div>
+        <div id="loading">读取原始 FITS…</div>
+      </div>
+      <footer>
+        <span>滚轮缩放 · 鼠标拖动平移 · 双击设置中心 · 点击 Gaia 标记选择</span>
+        <strong id="cursor">X — · Y —</strong>
+      </footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

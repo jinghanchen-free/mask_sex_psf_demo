@@ -1,0 +1,21 @@
+{
+  "band": "VIS",
+  "center_x": 2499.5,
+  "center_y": 2499.5,
+  "pixels_per_screen_pixel": 1,
+  "stretch": "asinh",
+  "percentiles": [
+    1,
+    99
+  ],
+  "g_max": 17,
+  "mask": {
+    "reference_mag": 15,
+    "halo_radius_pix": 65,
+    "spike_length_pix": 200,
+    "spike_width_pix": 8,
+    "growth_per_mag": 1.58,
+    "n_axes": 3,
+    "angle_deg": -10
+  }
+}

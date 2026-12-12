@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Superseded full-field products retained locally
+/data/field_training.cat
+/data/reference/full_field.psf

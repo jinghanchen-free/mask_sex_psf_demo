@@ -1,0 +1,22 @@
+# %ECSV 1.0
+# ---
+# datatype:
+# - {name: source, datatype: string}
+# - {name: psf_file, datatype: string}
+# - {name: x_image, datatype: float64}
+# - {name: y_image, datatype: float64}
+# - {name: pixel_scale_arcsec, datatype: float64}
+# - {name: radial_fwhm_pixel, datatype: float64}
+# - {name: radial_fwhm_arcsec, datatype: float64}
+# - {name: psfex_header_fwhm_pixel, datatype: float64}
+# - {name: psfex_header_fwhm_arcsec, datatype: float64}
+# - {name: r50_pixel, datatype: float64}
+# - {name: r80_pixel, datatype: float64}
+# - {name: delta_fwhm_vs_official_arcsec, datatype: float64}
+# - {name: delta_fwhm_vs_official_percent, datatype: float64}
+# meta: !!omap
+# - {METHOD: Peak-normalized azimuthal radial profile; linear half-maximum crossing}
+# schema: astropy-2.0
+source psf_file x_image y_image pixel_scale_arcsec radial_fwhm_pixel radial_fwhm_arcsec psfex_header_fwhm_pixel psfex_header_fwhm_arcsec r50_pixel r80_pixel delta_fwhm_vs_official_arcsec delta_fwhm_vs_official_percent
+"Our final PSF" psf/from_saved_stars/final/VIS/perseus_VIS_psfex.psf 33609.0 23054.0 0.1 2.6236004816701075 0.26236004816701075 2.32494688 0.23249468800000003 1.2212336525898135 2.7265592641774363 0.007092610026780921 2.7785016680759167
+"Euclid official DR3 PSF" data/reference/Euclid-VIS-ERO-Perseus-Flattened.DR3.psfex.psf 33609.0 23054.0 0.1 2.5526743814022983 0.25526743814022984 2.255476 0.2255476 1.09427743535263 2.1077057452498655 0.0 0.0

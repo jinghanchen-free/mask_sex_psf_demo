@@ -1,0 +1,24 @@
+A) star.fits
+B) galfit_output.fits
+C) sigma.fits
+D) psf.fits
+E) 1
+F) mask.fits
+G) none
+H) 1 201 1 201
+I) 201 201
+J) 30.132
+K) 0.1 0.1
+O) regular
+P) 0
+
+0) psf
+1) 100.927734 100.886719 1 1
+3) 20.035421 1
+Z) 0
+
+0) sky
+1) 0.007935524 1
+2) 0.0 0
+3) 0.0 0
+Z) 0
