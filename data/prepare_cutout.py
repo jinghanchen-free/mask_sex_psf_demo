@@ -39,7 +39,7 @@ def prepare():
     g = Table.read(PROJECT/'data/gaia/gaia_dr3_sources.fits')
     g[center.separation(SkyCoord(g['ra'], g['dec'], unit='deg')) <= cone].write(DATA/'gaia_dr3_sources.fits', overwrite=True)
     cols = ['label','xcentroid','ycentroid','ra','dec','mag_auto','class_star','combined_flags','elongation',
-            'semimajor_sigma','semiminor_sigma']
+            'semimajor_sigma','semiminor_sigma','segment_flux','segment_fluxerr','flux_radius']
     chunks = []
     for part in pd.read_csv(DETECTION/'HDR_out.cat', sep=r'\s+', usecols=cols, chunksize=50000):
         part = part.loc[part.xcentroid.between(X0,X0+SIDE,inclusive='left') &
